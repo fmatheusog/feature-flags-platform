@@ -1,5 +1,7 @@
 # Feature Flags Platform
 
+**English** | [Português](README.pt-BR.md)
+
 A multi-tenant feature flag platform, focused on SaaS architecture, low latency and continuous delivery.
 
 > **Status:** planning. Nothing is implemented yet; this README describes the intended design.
