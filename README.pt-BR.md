@@ -21,7 +21,7 @@ Times querem liberar funcionalidades aos poucos e desligá-las em segundos, sem 
 
 - **Front-end:** console de flags, segmentos, permissões e histórico de mudanças
 - **Back-end:** multi-tenancy, regras de rollout gradual, API de avaliação com cache, SDK cliente
-- **Infraestrutura:** infraestrutura como código, CI/CD com deploy gradual e rollback, objetivos de nível de serviço (SLOs)
+- **Infraestrutura:** infraestrutura como código, CI/CD com deploy blue-green e rollback, objetivos de nível de serviço (SLOs)
 
 **Fora do escopo:** cobrança e análise de experimentos (estatística de testes A/B).
 
@@ -32,8 +32,8 @@ Times querem liberar funcionalidades aos poucos e desligá-las em segundos, sem 
 | Front-end | React, TypeScript |
 | Back-end | C#, .NET |
 | SDK cliente | TypeScript |
-| Banco de dados | A definir |
-| Infraestrutura | A definir |
+| Banco de dados | PostgreSQL |
+| Infraestrutura | Docker Compose em uma única VPS, provisionada com Ansible |
 
 ## Roadmap
 
@@ -42,4 +42,4 @@ Times querem liberar funcionalidades aos poucos e desligá-las em segundos, sem 
 - [ ] API de avaliação e SDK em TypeScript
 - [ ] Console de gestão
 - [ ] Permissões e histórico de mudanças
-- [ ] Deploy gradual, rollback e objetivos de nível de serviço
+- [ ] Deploy blue-green, rollback e objetivos de nível de serviço

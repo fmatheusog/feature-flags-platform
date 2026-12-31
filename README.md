@@ -21,7 +21,7 @@ Teams want to release features gradually and turn them off in seconds, without a
 
 - **Front end:** console for flags, segments, permissions and change history
 - **Back end:** multi-tenancy, gradual rollout rules, cached evaluation API, client SDK
-- **Infrastructure:** infrastructure as code, CI/CD with gradual deployment and rollback, service level objectives
+- **Infrastructure:** infrastructure as code, CI/CD with blue-green deployment and rollback, service level objectives
 
 **Out of scope:** billing and experiment analysis (A/B test statistics).
 
@@ -32,8 +32,8 @@ Teams want to release features gradually and turn them off in seconds, without a
 | Front end | React, TypeScript |
 | Back end | C#, .NET |
 | Client SDK | TypeScript |
-| Database | To be decided |
-| Infrastructure | To be decided |
+| Database | PostgreSQL |
+| Infrastructure | Docker Compose on a single VPS, provisioned with Ansible |
 
 ## Roadmap
 
@@ -42,4 +42,4 @@ Teams want to release features gradually and turn them off in seconds, without a
 - [ ] Evaluation API and TypeScript SDK
 - [ ] Management console
 - [ ] Permissions and change history
-- [ ] Gradual deployment, rollback and service level objectives
+- [ ] Blue-green deployment, rollback and service level objectives
