@@ -1,21 +1,43 @@
 # Feature Flags Platform
 
-Plataforma multi-tenant de feature flags, foco em arquitetura SaaS, baixa latência e entrega contínua.
+A multi-tenant feature flag platform, focused on SaaS architecture, low latency and continuous delivery.
 
-## Problema
+> **Status:** planning. Nothing is implemented yet; this README describes the intended design.
 
-Permitir que times liberem funcionalidades aos poucos e desfaçam em segundos, sem novo deploy e sem que a plataforma derrube quem depende dela.
+## Problem
 
-## Escopo planejado
+Teams want to release features gradually and turn them off in seconds, without a new deployment. The applications that depend on the platform must also keep working when the platform itself is down.
 
-- **Front-end:** console de gestão de flags, segmentos, permissões e histórico de mudanças
-- **Back-end:** multi-tenancy, regras de rollout gradual, API de avaliação com cache e SDK cliente
-- **Infra:** infraestrutura como código, CI/CD com deploy gradual e rollback, SLOs
+## Engineering challenges
+
+- **Resilience:** client applications keep the last known flags if the platform is unavailable
+- **Latency:** checking a flag must not slow down the application that uses it
+- **Consistent rollout:** the same user always gets the same result in a percentage rollout
+- **Isolation:** no tenant can read or affect another tenant's flags
+
+## Planned scope
+
+- **Front end:** console for flags, segments, permissions and change history
+- **Back end:** multi-tenancy, gradual rollout rules, cached evaluation API, client SDK
+- **Infrastructure:** infrastructure as code, CI/CD with gradual deployment and rollback, service level objectives
+
+**Out of scope:** billing and experiment analysis (A/B test statistics).
 
 ## Stack
 
-A definir.
+| Area | Choice |
+|---|---|
+| Front end | React, TypeScript |
+| Back end | C#, .NET |
+| Client SDK | TypeScript |
+| Database | To be decided |
+| Infrastructure | To be decided |
 
-## Status
+## Roadmap
 
-Em planejamento.
+- [ ] Requirements, architecture and first decision records
+- [ ] Flag model and evaluation rules
+- [ ] Evaluation API and TypeScript SDK
+- [ ] Management console
+- [ ] Permissions and change history
+- [ ] Gradual deployment, rollback and service level objectives
