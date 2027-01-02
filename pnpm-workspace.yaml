@@ -1,0 +1,9 @@
+# The TypeScript side of the repository: the SDK and the console (docs/architecture.md).
+# The .NET projects are in feature-flags-platform.slnx.
+packages:
+  - packages/*
+  - web
+
+# Packages are installed without running their scripts. An install script is a common way
+# for a compromised dependency to run code, so one that needs it is allowed here by name.
+allowBuilds: {}
