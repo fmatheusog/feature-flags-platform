@@ -4,7 +4,7 @@ Instructions for coding agents, and a quick guide for people.
 
 ## Commands
 
-Requires the .NET 11 SDK, Node 26, pnpm 12 and Docker. Nothing is built yet: these are planned, and the change that creates each command confirms or corrects its line.
+Requires the .NET 11 SDK, Node 26, pnpm 12 and Docker. The `dotnet` commands work and need only the SDK for now. The others are planned, and the change that creates each command confirms or corrects its line.
 
 | Command | What it does |
 |---|---|
