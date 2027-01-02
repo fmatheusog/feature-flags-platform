@@ -1,0 +1,18 @@
+{
+  // The strictness shared by the SDK and the console. Each adds only what its target needs.
+  "compilerOptions": {
+    "target": "ES2024",
+    "strict": true,
+    // A key that is missing from a record or an array is `undefined`, and has to be handled.
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "verbatimModuleSyntax": true,
+    // Only syntax that can be removed to get JavaScript: no enums or parameter properties.
+    "erasableSyntaxOnly": true,
+    "skipLibCheck": true
+  }
+}

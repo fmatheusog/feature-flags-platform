@@ -1,0 +1,12 @@
+{
+  // Type check of sources and tests. It writes nothing.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "lib": ["ES2024"],
+    // For the tests, which read files. The build below does not get these types.
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": ["src", "tests"]
+}

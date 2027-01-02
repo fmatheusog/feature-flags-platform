@@ -1,0 +1,13 @@
+{
+  // The published files. No ambient types: the SDK also runs in browsers, so a use of
+  // something that only Node has must fail here.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": [],
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "dist",
+    "declaration": true
+  },
+  "include": ["src"]
+}

@@ -4,7 +4,7 @@ Instructions for coding agents, and a quick guide for people.
 
 ## Commands
 
-Requires the .NET 11 SDK, Node 26, pnpm 12 and Docker. The `dotnet` and `docker compose` commands work; the `pnpm` ones are planned, and the change that creates each command confirms or corrects its line. The integration tests need the database running.
+Requires the .NET 11 SDK, Node 26, pnpm 12 and Docker. The integration tests need the database running.
 
 | Command | What it does |
 |---|---|
@@ -16,6 +16,7 @@ Requires the .NET 11 SDK, Node 26, pnpm 12 and Docker. The `dotnet` and `docker 
 | `dotnet test --project tests/Integration` | The API in memory and the database roles; later isolation |
 | `pnpm install --frozen-lockfile` | Install the SDK and web dependencies |
 | `pnpm check` | Format, lint, types, tests and build of SDK and web |
+| `pnpm fix` | Apply the format and the safe lint fixes |
 | `pnpm dev` | Console on port 4330, expecting the API on port 4333 |
 
 ## Read first
