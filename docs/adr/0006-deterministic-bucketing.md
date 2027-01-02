@@ -12,6 +12,11 @@ The same user must get the same answer in C# and TypeScript, after restarts and 
 - MurmurHash3 x86 32-bit written in each language, checked against published vectors.
 - The salt is random, created with the flag and the same in all environments, so two flags do not choose the same first 10% of users.
 - `conformance/*.json` holds snapshots, contexts and expected results. xUnit and Vitest both run all of them. A behavior change starts in that file.
+- Text handling is where parity is most likely to break, so it has its own rules:
+  - C# compares with `StringComparison.Ordinal`, because `StartsWith(string)` uses the current culture by default. [CA1310](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1310) is off by default and is set to error.
+  - TypeScript reads flags, segments and attributes with `Map` or `Object.hasOwn`, so a name such as `constructor` cannot reach the object prototype.
+  - The TypeScript hash multiplies with `Math.imul` and ends with `>>> 0`, to stay in unsigned 32 bits.
+  - Flag keys use a restricted set of characters, without `:`, so the input cannot be ambiguous. User keys and attributes are free text and are not Unicode normalized.
 
 ## Alternatives
 

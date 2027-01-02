@@ -2,7 +2,7 @@
 
 Each record explains one decision: the context, the choice, the alternatives and what the choice costs.
 
-Accepted records are not rewritten; a new record replaces the old one.
+Once merged into `main`, an accepted record is not rewritten; a new record replaces it.
 
 | Number | Decision | Status |
 |---|---|---|

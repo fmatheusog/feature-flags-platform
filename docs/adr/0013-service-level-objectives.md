@@ -15,7 +15,7 @@ Service level objectives are in the scope. There are no real users, so there is 
 | Browser evaluation latency, 95th percentile | under 100 ms |
 | Change visible in a connected SDK | under 15 s |
 
-A script sends load to the Compose system, including a deploy, and computes the first three from the nginx access log; a test measures the fourth. The report names the machine and the commit. The objectives would apply to a 30-day window in a real installation, and the document does not claim that they were met over one.
+A script sends load to the Compose system, with a snapshot close to the 1 MB limit and including a deploy, and computes the first three from the nginx access log; a test measures the fourth. The report names the machine and the commit. The objectives would apply to a 30-day window in a real installation, and the document does not claim that they were met over one.
 
 ## Alternatives
 

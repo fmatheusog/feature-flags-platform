@@ -8,9 +8,10 @@ Two people may edit one flag, and after an incident the team needs to know what 
 
 ## Decision
 
-- Configurations and segments have a revision, returned as `ETag`. A write needs `If-Match`; a stale one gets 412 and the console shows the current state.
-- Each change inserts a record with actor, comment and the state before and after, in the same transaction. `flags_app` can insert and read records, not change them.
-- A comment is required for protected environments.
+- Flags, configurations and segments have a revision, returned in the body. A write builds `If-Match` from it; a stale one gets 412 and the console shows the current state. The value does not travel in an `ETag` header, which a proxy that compresses may weaken, and list responses carry many revisions anyway.
+- Each change inserts a record with actor, project, environment when there is one, comment and the state before and after, in the same transaction. `flags_app` can insert and read records, not change them. Key hashes are never recorded.
+- The API requires a comment for changes to a protected environment, and for archiving, unarchiving and browser visibility.
+- The history is shown on the page of each flag. Records of segments and keys are available through the API.
 
 ## Alternatives
 

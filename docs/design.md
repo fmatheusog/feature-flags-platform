@@ -53,7 +53,7 @@ Color never carries meaning alone: environments are named, the switch shows **On
 
 ## Screens
 
-Entry, flags list, flag detail (rules, rollout, explain, history), segments, keys, members, changes, and the demo playground.
+Entry, flags list, flag detail (rules, rollout, explain, history), segments, keys, and the demo playground.
 
 | Width | Layout |
 |---|---|
@@ -65,8 +65,8 @@ Entry, flags list, flag detail (rules, rollout, explain, history), segments, key
 
 - Loading keeps the row shape; empty says what to do next; errors offer retry and keep what was typed.
 - Saving shows pending and disables the button. A 412 explains who changed the flag and offers to reload, keeping the draft visible.
-- Changes in production open a confirmation that repeats the change and asks for the comment; focus goes to it and returns to its trigger.
-- A new SDK key is shown once, with a copy button and that warning.
+- Changes in production, archiving and browser visibility open a confirmation that repeats the change and asks for the comment; focus goes to it and returns to its trigger.
+- A new SDK key is shown once, with a copy button and that warning. The list shows the name and the first characters of each key.
 - Follow the system theme, with an explicit switch. Respect reduced motion and forced colors. Targets of at least 24 × 24 px. Reflow at 320 px and 200% zoom.
 
 ## Verification
