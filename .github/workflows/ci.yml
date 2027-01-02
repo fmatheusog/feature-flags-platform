@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Package audit, build, format and tests of the .NET solution.
+  # Package audit, build, format and the tests that need no database.
   dotnet:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -36,7 +36,45 @@ jobs:
       - run: dotnet build --no-restore
       - run: dotnet format --no-restore --verify-no-changes
       - run: dotnet test --project tests/Unit --no-build
-      - run: dotnet test --project tests/Integration --no-build
+
+  # The roles and the integration tests, against the PostgreSQL that developers use.
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+      # Returns only when the health check passes, which is after the roles script.
+      - run: docker compose up db --wait
+      # Published on loopback and on the documented port, and on nothing else.
+      - run: test "$(docker compose port db 5432)" = "127.0.0.1:4332"
+      - run: dotnet test --project tests/Integration
+      - name: Show why it failed
+        if: failure()
+        run: docker compose ps && docker compose logs db
+
+  # The whole system from a clean checkout, with the command of the documentation.
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Fails if a service does not become healthy.
+      - run: docker compose up --build --wait --wait-timeout 180
+      - run: curl --fail --silent --show-error --max-time 5 http://127.0.0.1:4331/health/live
+      - name: Check that only the documented ports are published, on loopback
+        run: |
+          test "$(docker compose port api 4331)" = "127.0.0.1:4331"
+          test "$(docker compose port db 5432)" = "127.0.0.1:4332"
+      - name: Check that the API does not run as root
+        run: test "$(docker compose exec -T api id -u)" != "0"
+      - name: Show why it failed
+        if: failure()
+        run: docker compose ps && docker compose logs
 
   # Leaked secrets and mistakes in the workflows.
   security:
@@ -65,7 +103,7 @@ jobs:
   ci:
     # Without this, a failed job would skip this one, and GitHub accepts a skipped check.
     if: always()
-    needs: [dotnet, security]
+    needs: [dotnet, database, compose, security]
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:

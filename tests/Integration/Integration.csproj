@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Tests of the running API, and later of the database with the application role. -->
+  <!-- Tests of the API in memory, and of the PostgreSQL of Docker Compose (ADR 0002). -->
   <PropertyGroup>
     <!-- A test project of xUnit v3 is a program that runs itself. -->
     <OutputType>Exe</OutputType>
@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Npgsql" />
     <PackageReference Include="xunit.v3" />
     <ProjectReference Include="../../src/Api/Api.csproj" />
     <Using Include="Xunit" />

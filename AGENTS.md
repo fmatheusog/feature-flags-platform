@@ -4,16 +4,16 @@ Instructions for coding agents, and a quick guide for people.
 
 ## Commands
 
-Requires the .NET 11 SDK, Node 26, pnpm 12 and Docker. The `dotnet` commands work and need only the SDK for now. The others are planned, and the change that creates each command confirms or corrects its line.
+Requires the .NET 11 SDK, Node 26, pnpm 12 and Docker. The `dotnet` and `docker compose` commands work; the `pnpm` ones are planned, and the change that creates each command confirms or corrects its line. The integration tests need the database running.
 
 | Command | What it does |
 |---|---|
 | `docker compose up --build --wait` | Start the whole system at http://localhost:4331 |
-| `docker compose up db --wait` | Start PostgreSQL on port 4332 |
+| `docker compose up db --wait` | Start only PostgreSQL, on port 4332 |
 | `dotnet build` | Build; warnings are errors |
 | `dotnet format --verify-no-changes` | Check the format |
 | `dotnet test --project tests/Unit` | Project boundaries; later rules and conformance cases |
-| `dotnet test --project tests/Integration` | The API in memory; later isolation, with PostgreSQL |
+| `dotnet test --project tests/Integration` | The API in memory and the database roles; later isolation |
 | `pnpm install --frozen-lockfile` | Install the SDK and web dependencies |
 | `pnpm check` | Format, lint, types, tests and build of SDK and web |
 | `pnpm dev` | Console on port 4330, expecting the API on port 4333 |

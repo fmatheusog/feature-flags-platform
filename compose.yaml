@@ -1,0 +1,47 @@
+# The local system. The passwords here are public defaults for this machine only (ADR 0001).
+name: feature-flags-platform
+
+services:
+  db:
+    # PostgreSQL 18 (ADR 0003), pinned by digest.
+    image: postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    environment:
+      POSTGRES_DB: feature_flags
+      # The administrator, used to create the roles and test databases. The API never has it.
+      POSTGRES_PASSWORD: ${FLAGS_ADMIN_PASSWORD:-local-flags-admin}
+      FLAGS_OWNER_PASSWORD: ${FLAGS_OWNER_PASSWORD:-local-flags-owner}
+      FLAGS_APP_PASSWORD: ${FLAGS_APP_PASSWORD:-local-flags-app}
+    ports:
+      # Loopback only: the passwords above are public.
+      - "127.0.0.1:4332:5432"
+    volumes:
+      # PostgreSQL 18 keeps versioned data directories below this mount.
+      - pgdata:/var/lib/postgresql
+      # Runs once, on an empty volume.
+      - ./db/01-roles.sql:/docker-entrypoint-initdb.d/01-roles.sql:ro
+    healthcheck:
+      # Over TCP: the temporary server that runs the scripts above does not listen on it, so
+      # `--wait` returns only after the roles exist.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "feature_flags"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  api:
+    build: .
+    ports:
+      # Loopback only: the console has no password (ADR 0009).
+      - "127.0.0.1:4331:4331"
+    # The process writes nothing to its filesystem and needs no Linux capability.
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      # The program asks its own /health/live, so `--wait` returns when it answers.
+      test: ["CMD", "dotnet", "FeatureFlags.Api.dll", "--check-live"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
