@@ -19,7 +19,7 @@ Times querem liberar funcionalidades aos poucos e desligá-las em segundos, sem 
 
 ## Escopo planejado
 
-- **Front-end:** console de flags, segmentos, permissões e histórico de mudanças
+- **Front-end:** console de flags e segmentos, com permissões por papel e o histórico de mudanças de cada flag
 - **Back-end:** multi-tenancy, regras de rollout gradual, API de avaliação com cache, SDK cliente
 - **Infraestrutura:** infraestrutura como código, CI/CD com deploy blue-green e rollback, objetivos de nível de serviço (SLOs)
 
@@ -38,11 +38,14 @@ Times querem liberar funcionalidades aos poucos e desligá-las em segundos, sem 
 ## Roadmap
 
 - [x] Requisitos, arquitetura e primeiros registros de decisão
-- [ ] Modelo de flags e regras de avaliação
-- [ ] API de avaliação e SDK em TypeScript
-- [ ] Console de gestão
-- [ ] Permissões e histórico de mudanças
-- [ ] Deploy blue-green, rollback e objetivos de nível de serviço
+- [ ] Fundação
+- [ ] Primeiro liga/desliga de ponta a ponta: API, SDK e uma página
+- [ ] Regras, segmentos e rollout consistente
+- [ ] Resiliência do SDK e um playground público
+- [ ] Console de gestão, permissões e histórico de mudanças
+- [ ] Aplicações no navegador
+- [ ] Deploy blue-green e rollback
+- [ ] Objetivos de nível de serviço e primeira versão
 
 ## Documentação
 

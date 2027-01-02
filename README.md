@@ -19,7 +19,7 @@ Teams want to release features gradually and turn them off in seconds, without a
 
 ## Planned scope
 
-- **Front end:** console for flags, segments, permissions and change history
+- **Front end:** console for flags and segments, with role-based permissions and the change history of each flag
 - **Back end:** multi-tenancy, gradual rollout rules, cached evaluation API, client SDK
 - **Infrastructure:** infrastructure as code, CI/CD with blue-green deployment and rollback, service level objectives
 
@@ -38,11 +38,14 @@ Teams want to release features gradually and turn them off in seconds, without a
 ## Roadmap
 
 - [x] Requirements, architecture and first decision records
-- [ ] Flag model and evaluation rules
-- [ ] Evaluation API and TypeScript SDK
-- [ ] Management console
-- [ ] Permissions and change history
-- [ ] Blue-green deployment, rollback and service level objectives
+- [ ] Foundation
+- [ ] First switch end to end: API, SDK and one page
+- [ ] Rules, segments and consistent rollout
+- [ ] SDK resilience and a public playground
+- [ ] Management console, permissions and change history
+- [ ] Browser applications
+- [ ] Blue-green deployment and rollback
+- [ ] Service level objectives and first release
 
 ## Documentation
 

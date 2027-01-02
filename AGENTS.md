@@ -28,7 +28,7 @@ Requires the .NET 11 SDK, Node 26, pnpm 12 and Docker. Nothing is built yet: the
 ## Rules that must not be broken
 
 1. **A flag check never does I/O, never throws and always has a default.**
-2. **Evaluation behavior changes in `conformance/` first**, and in both evaluators in the same pull request.
+2. **Evaluation behavior changes in `conformance/` first**, and in both evaluators in the same pull request. This applies once both exist (after issue 13 of the [roadmap](docs/roadmap-issues.md)).
 3. **Hash, bucket input and salts do not change.** It would move users in every client.
 4. **Every tenant table has row-level security** and composite foreign keys. Test with `flags_app`, never a superuser.
 5. **Browser keys receive results only**, of browser-visible flags.
@@ -36,6 +36,7 @@ Requires the .NET 11 SDK, Node 26, pnpm 12 and Docker. Nothing is built yet: the
 7. **Migrations stay compatible with the previous version.**
 8. **No service that can charge.** Only fictional data. No secrets in the repository.
 9. Published ports are `43xx`, bound to `127.0.0.1`.
+10. **The playbook test runs only on a GitHub runner.** It needs a privileged container.
 
 ## Boundaries
 
