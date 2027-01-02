@@ -5,4 +5,8 @@
     <Project Path="src/Data/Data.csproj" />
     <Project Path="src/Evaluation/Evaluation.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Integration/Integration.csproj" />
+    <Project Path="tests/Unit/Unit.csproj" />
+  </Folder>
 </Solution>
