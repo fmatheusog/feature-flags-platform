@@ -4,7 +4,7 @@
 
 A multi-tenant feature flag platform, focused on SaaS architecture, low latency and continuous delivery.
 
-> **Status:** foundation in progress. The .NET solution and its CI exist, with no feature yet; this README describes the intended design.
+> **Status:** foundation in progress. `docker compose up --build --wait` starts PostgreSQL and an API that only answers http://localhost:4331/health/live, with no feature yet; this README describes the intended design.
 
 ## Problem
 
