@@ -1,0 +1,75 @@
+# Checks every pull request and every change of main. Only the last job, `ci`, is required
+# by branch protection.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# The jobs only read the code.
+permissions:
+  contents: read
+
+# A new push to a pull request makes the run of the previous one useless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # Package audit, build, format and tests of the .NET solution.
+  dotnet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Actions are pinned by commit: a tag can be moved to different code later.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Installs the version of global.json.
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+      # This is also the package audit: it fails on a package with a known vulnerability,
+      # direct or indirect, and if a lock file does not match its project
+      # (Directory.Build.props).
+      - run: dotnet restore
+      # Warnings are errors, including the ones of the analyzers.
+      - run: dotnet build --no-restore
+      - run: dotnet format --no-restore --verify-no-changes
+      - run: dotnet test --project tests/Unit --no-build
+      - run: dotnet test --project tests/Integration --no-build
+
+  # Leaked secrets and mistakes in the workflows.
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The whole history: a secret removed in a later commit is still public.
+          fetch-depth: 0
+      # gitleaks 8.30.1, pinned by digest like the actions.
+      - name: Look for secrets in the history
+        run: >
+          docker run --rm --volume "$PWD:/repo:ro"
+          zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+          git /repo --redact --no-banner
+      # actionlint 1.7.12.
+      - name: Check the workflow files
+        run: >
+          docker run --rm --volume "$PWD:/repo:ro" --workdir /repo
+          rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+
+  # The only check required by branch protection. New jobs are added to `needs`, so the
+  # protection rule does not have to change with them.
+  ci:
+    # Without this, a failed job would skip this one, and GitHub accepts a skipped check.
+    if: always()
+    needs: [dotnet, security]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Fail if any job failed or was skipped
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
+        run: exit 1
+      - run: echo "All checks passed"
