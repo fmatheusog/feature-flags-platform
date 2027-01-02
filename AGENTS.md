@@ -12,8 +12,8 @@ Requires the .NET 11 SDK, Node 26, pnpm 12 and Docker. Nothing is built yet: the
 | `docker compose up db --wait` | Start PostgreSQL on port 4332 |
 | `dotnet build` | Build; warnings are errors |
 | `dotnet format --verify-no-changes` | Check the format |
-| `dotnet test --project tests/Unit` | Rules and conformance cases |
-| `dotnet test --project tests/Integration` | Isolation and API, with PostgreSQL |
+| `dotnet test --project tests/Unit` | Project boundaries; later rules and conformance cases |
+| `dotnet test --project tests/Integration` | The API in memory; later isolation, with PostgreSQL |
 | `pnpm install --frozen-lockfile` | Install the SDK and web dependencies |
 | `pnpm check` | Format, lint, types, tests and build of SDK and web |
 | `pnpm dev` | Console on port 4330, expecting the API on port 4333 |
