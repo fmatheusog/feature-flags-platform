@@ -1,0 +1,12 @@
+{
+  // The SDK that builds the solution, here and in CI (ADR 0002). Patches and new
+  // feature bands of .NET 11 are accepted; another major version is not.
+  "sdk": {
+    "version": "11.0.101",
+    "rollForward": "latestFeature"
+  },
+  // xUnit v3 runs on Microsoft.Testing.Platform, which `dotnet test` has to be told to use.
+  "test": {
+    "runner": "Microsoft.Testing.Platform"
+  }
+}

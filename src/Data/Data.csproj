@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Persistence: database context, migrations, tenant scope and change records. -->
+  <ItemGroup>
+    <ProjectReference Include="../Evaluation/Evaluation.csproj" />
+  </ItemGroup>
+
+</Project>
