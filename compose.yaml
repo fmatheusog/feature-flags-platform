@@ -27,5 +27,21 @@ services:
       timeout: 5s
       retries: 15
 
+  api:
+    build: .
+    ports:
+      # Loopback only: the console has no password (ADR 0009).
+      - "127.0.0.1:4331:4331"
+    # The process writes nothing to its filesystem and needs no Linux capability.
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      # The program asks its own /health/live, so `--wait` returns when it answers.
+      test: ["CMD", "dotnet", "FeatureFlags.Api.dll", "--check-live"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
 volumes:
   pgdata:

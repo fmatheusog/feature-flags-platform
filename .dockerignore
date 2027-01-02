@@ -1,0 +1,10 @@
+# Keep local output and local settings out of the build context.
+.git
+.github
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/TestResults
+**/.env
+**/.env.*
