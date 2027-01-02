@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net11.0": {
+      "FeatureFlags.Data": {
+        "type": "Project",
+        "dependencies": {
+          "FeatureFlags.Evaluation": "[1.0.0, )"
+        }
+      },
+      "FeatureFlags.Evaluation": {
+        "type": "Project"
+      }
+    }
+  }
+}

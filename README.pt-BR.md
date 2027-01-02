@@ -4,7 +4,7 @@
 
 Uma plataforma multi-tenant de feature flags, com foco em arquitetura SaaS, baixa latência e entrega contínua.
 
-> **Status:** em planejamento. Nada foi implementado ainda; este README descreve o desenho pretendido.
+> **Status:** fundação em andamento. A solution .NET e o CI existem, ainda sem funcionalidades; este README descreve o desenho pretendido.
 
 ## Problema
 
