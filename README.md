@@ -33,13 +33,21 @@ Teams want to release features gradually and turn them off in seconds, without a
 | Back end | C#, .NET |
 | Client SDK | TypeScript |
 | Database | PostgreSQL |
-| Infrastructure | Docker Compose on a single VPS, provisioned with Ansible |
+| Infrastructure | Docker Compose, Ansible tested in CI, static demo on GitHub Pages |
 
 ## Roadmap
 
-- [ ] Requirements, architecture and first decision records
+- [x] Requirements, architecture and first decision records
 - [ ] Flag model and evaluation rules
 - [ ] Evaluation API and TypeScript SDK
 - [ ] Management console
 - [ ] Permissions and change history
 - [ ] Blue-green deployment, rollback and service level objectives
+
+## Documentation
+
+- [Requirements](docs/requirements.md)
+- [Architecture](docs/architecture.md)
+- [Decision records](docs/adr/README.md)
+- [Visual direction](docs/design.md)
+- [Milestones and issues](docs/roadmap-issues.md)

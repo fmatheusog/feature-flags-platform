@@ -33,13 +33,23 @@ Times querem liberar funcionalidades aos poucos e desligá-las em segundos, sem 
 | Back-end | C#, .NET |
 | SDK cliente | TypeScript |
 | Banco de dados | PostgreSQL |
-| Infraestrutura | Docker Compose em uma única VPS, provisionada com Ansible |
+| Infraestrutura | Docker Compose, Ansible testado no CI, demo estática no GitHub Pages |
 
 ## Roadmap
 
-- [ ] Requisitos, arquitetura e primeiros registros de decisão
+- [x] Requisitos, arquitetura e primeiros registros de decisão
 - [ ] Modelo de flags e regras de avaliação
 - [ ] API de avaliação e SDK em TypeScript
 - [ ] Console de gestão
 - [ ] Permissões e histórico de mudanças
 - [ ] Deploy blue-green, rollback e objetivos de nível de serviço
+
+## Documentação
+
+Documentos técnicos em inglês.
+
+- [Requisitos](docs/requirements.md)
+- [Arquitetura](docs/architecture.md)
+- [Registros de decisão](docs/adr/README.md)
+- [Direção visual](docs/design.md)
+- [Marcos e issues](docs/roadmap-issues.md)
